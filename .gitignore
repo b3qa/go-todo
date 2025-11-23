@@ -1,0 +1,40 @@
+# Binarios compilados por Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Archivos de prueba
+*.test
+
+# Archivos de salida de compilación
+*.out
+
+# Directorios de dependencias
+vendor/
+
+# Directorios de compilación y distribución
+bin/
+build/
+dist/
+
+# Archivos de configuración locales
+*.env
+*.local
+
+# Archivos de logs
+*.log
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Docker
+*.dockerfile
+docker-compose.override.yml
+
+# IDEs y editores
+.vscode/
+.idea/
+*.swp
