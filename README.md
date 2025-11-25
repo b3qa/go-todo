@@ -67,16 +67,19 @@ para obtener el token JWT necesario para realizar las consultas
 ### Ejemplo de flujo básico usando CURL
 
 #### Registro
+
 ``` bash
 curl -X POST -H "Content-Type: application/json" -d '{"email":"admin@example.com","password":"admin"}' http://localhost:8080/api/v1/auth/register
 ```
 
 #### Login
+
 ``` bash
 curl -X POST -H "Content-Type: application/json" -d '{"email":"admin@example.com","password":"admin"}' http://localhost:8080/api/v1/auth/login
 ```
 
 #### Respuesta de ejemplo, usar `access_token` para la autorización
+
 ``` json
 {
   "code": "SUCCESS",
@@ -89,6 +92,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"email":"admin@example.com
 ```
 
 #### Añadir tarea a tu lista de tareas
+
 ``` bash
 curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer <access_token>" -d '{"task": "Hola TODO"}' http://localhost:8080/api/v1/todos
 ```
@@ -100,7 +104,10 @@ curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer <acce
 Para el manejo de las migraciones se ha usado la herramienta [Atlas](https://atlasgo.io/getting-started), que es la recomendada por `ent.` para realizar estas tareas. Más información sobre el versionamiento se puede consultar
 en este sitio: [Migración versionada (en inglés)](https://entgo.io/docs/versioned-migrations/)
 
-## Pendientes 
+---
+
+## Pendientes
+
 Sé que te gustan las listas de pendientes, así que metí una lista de pendientes en mi proyecto de lista de pendientes para que puedas programar tareas pendientes mientras programas tareas pendientes
 
  :x: Swagger (autogenerar de ser posible)
@@ -120,6 +127,8 @@ Sé que te gustan las listas de pendientes, así que metí una lista de pendient
 ## FAQ
 
 En construcción :construction_worker:
+
+---
 
 ## Agradecimientos
 
