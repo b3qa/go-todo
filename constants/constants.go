@@ -11,9 +11,9 @@ const (
 )
 
 func (r ResponseStatus) GetResponseStatus() string {
-	return [...]string{"SUCCESS", "DATA_NOT_FOUND", "UNKNOWN_ERROR", "INVALID_REQUEST", "UNAUTHORIZED"}[r-1]
+	return [...]string{"SUCCESS", "DATA_NOT_FOUND", "INVALID_REQUEST", "UNAUTHORIZED", "UNKNOWN_ERROR"}[r-1]
 }
 
 func (r ResponseStatus) GetResponseMessage() string {
-	return [...]string{"Success", "Data not found", "Unknown error", "Invalid request", "Unauthorized"}[r-1]
+	return [...]string{"Success", "Data not found", "Invalid request", "Unauthorized", "Unknown error"}[r-1]
 }

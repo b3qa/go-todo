@@ -3,6 +3,7 @@ package controller
 import (
 	"errors"
 	"fmt"
+	"log"
 	"net/http"
 	"strconv"
 	"todo-api/constants"
@@ -34,7 +35,7 @@ func (c TodoController) GetTodoByIDController(ctx *gin.Context) {
 	todoID, err := strconv.Atoi(ctx.Param("id"))
 	if err != nil {
 		err = pkg.FormatError(constants.InvalidRequest,
-			fmt.Sprintf("Malformed URL. ID in todos/:id must be an integer. value: %s", ctx.Param("id")))
+			fmt.Sprintf("Malformed URL. Value %s", ctx.Param("id")))
 		pkg.BuildErrorResponse(err, ctx)
 		return
 	}
@@ -83,8 +84,9 @@ func (c TodoController) UpdateTodoController(ctx *gin.Context) {
 
 	todoID, err := strconv.Atoi(ctx.Param("id"))
 	if err != nil {
+		log.Println("Malformed route")
 		err = pkg.FormatError(constants.InvalidRequest,
-			fmt.Sprintf("Malformed URL. ID in todos/:id must be an integer. value: %s", ctx.Param("id")))
+			fmt.Sprintf("Malformed URL. Value %s", ctx.Param("id")))
 		pkg.BuildErrorResponse(err, ctx)
 		return
 	}
@@ -116,7 +118,7 @@ func (c TodoController) DeleteTodoController(ctx *gin.Context) {
 	todoID, err := strconv.Atoi(ctx.Param("id"))
 	if err != nil {
 		err = pkg.FormatError(constants.InvalidRequest,
-			fmt.Sprintf("Malformed URL. ID in todos/:id must be an integer. value: %s", ctx.Param("id")))
+			fmt.Sprintf("Malformed URL. Value %s", ctx.Param("id")))
 		pkg.BuildErrorResponse(err, ctx)
 		return
 	}
@@ -139,7 +141,7 @@ func (c TodoController) ToggleCompletedController(ctx *gin.Context) {
 	todoID, err := strconv.Atoi(ctx.Param("id"))
 	if err != nil {
 		err = pkg.FormatError(constants.InvalidRequest,
-			fmt.Sprintf("Malformed URL. ID in todos/:id must be an integer. value: %s", ctx.Param("id")))
+			fmt.Sprintf("Malformed URL. Value %s", ctx.Param("id")))
 		pkg.BuildErrorResponse(err, ctx)
 		return
 	}
